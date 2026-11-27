@@ -1,1 +1,21 @@
 
+services:
+  cloudphone:
+    image: budtmo/docker-android:emulator_14.0
+    container_name: my-cloudphone
+    devices:
+      - /dev/kvm:/dev/kvm
+    ports:
+      - "127.0.0.1:6080:6080"
+    environment:
+      EMULATOR_DEVICE: "Samsung Galaxy S10"
+      WEB_VNC: "true"
+    volumes:
+      - cloudphone-data:/home/androidusr
+    shm_size: "2gb"
+    restart: unless-stopped
+
+volumes:
+  cloudphone-data:
+
+  
